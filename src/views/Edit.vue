@@ -27,7 +27,7 @@ const state = reactive({
 
 onMounted(async () => {
     try {
-        const response = await axios.get(`/api/jobs/${jobId}`);
+        const response = await axios.get(`https://api.npoint.io/7e64cc332afeba990369/jobs/${jobId}`);
         state.job = response.data;
         console.log("Job details fetched successfully:", state.job);
     } catch (error) {

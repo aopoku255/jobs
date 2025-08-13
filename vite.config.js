@@ -12,7 +12,7 @@ export default defineConfig({
     port: 3000,
     proxy: {
       "/api": {
-        target: "http://localhost:8000",
+        target: "https://api.npoint.io/7e64cc332afeba990369",
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ""),
       },

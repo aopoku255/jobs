@@ -1,5 +1,5 @@
 <script setup>
-import axios from 'axios';
+import axios from '@/axios';
 import { reactive } from 'vue';
 import { useRouter } from 'vue-router';
 
@@ -25,7 +25,7 @@ const navigate = useRouter();
 const handleSubmit = async () => {
     // Logic to handle form submission, e.g., sending data to an API
     try {
-        const response = await axios.post('/api/jobs', state.job);
+        const response = await axios.post('/jobs', state.job);
         navigate.push(`/job/${response.data.id}`);
     } catch (error) {
         

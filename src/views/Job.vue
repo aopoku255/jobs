@@ -1,5 +1,5 @@
 <script setup>
-import axios from 'axios';
+import axios from '@/axios';
 import { onMounted, reactive } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 
@@ -16,7 +16,7 @@ const state = reactive({
 
 onMounted(async () => {
     try {
-        const response = await axios.get(`/api/jobs/${jobId}`);
+        const response = await axios.get(`/jobs/${jobId}`);
         state.job = response.data;
        
     } catch (error) {
@@ -28,7 +28,7 @@ onMounted(async () => {
 
 const handleDelete = async () => {
     try {
-        await axios.delete(`/api/jobs/${jobId}`);
+        await axios.delete(`/jobs/${jobId}`);
         console.log("Job deleted successfully");
         // Redirect to job listings or home page after deletion
         navigate.push('/jobs');

@@ -2,7 +2,7 @@
 import { onMounted, reactive, ref } from "vue";
 import JobListing from "./JobListing.vue";
 import { defineProps } from "vue";
-import axios from "axios";
+import axios from "@/axios";
 
 defineProps({
     limit: {
@@ -24,7 +24,7 @@ const state = reactive({
 onMounted(async() => {
     try {
         
-        const response = await axios.get('/api/jobs');
+        const response = await axios.get('/jobs');
         state.jobs = response.data;
        
     } catch (error) {

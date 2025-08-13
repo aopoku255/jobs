@@ -1,6 +1,6 @@
 <script setup>
 
-import axios from 'axios';
+import axios from '@/axios';
 import { onMounted, reactive } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
@@ -27,7 +27,7 @@ const state = reactive({
 
 onMounted(async () => {
     try {
-        const response = await axios.get(`https://api.npoint.io/7e64cc332afeba990369/jobs/${jobId}`);
+        const response = await axios.get(`/jobs/${jobId}`);
         state.job = response.data;
         console.log("Job details fetched successfully:", state.job);
     } catch (error) {
@@ -39,7 +39,7 @@ onMounted(async () => {
 
 const handleSubmit = async () => {
     try {
-        const response = await axios.put(`/api/jobs/${jobId}`, state.job);
+        const response = await axios.put(`/jobs/${jobId}`, state.job);
         navigate.push(`/job/${jobId}`);
     } catch (error) {
         console.error("Error updating job:", error);
